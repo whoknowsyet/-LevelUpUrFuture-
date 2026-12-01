@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14192f">
+  <meta name="description" content="العبي مرحلة منصات قصيرة واكتشفي ورشة الحاسب في الثانوية الثلاثين.">
+  <title>جاهزات للمرحلة التالية؟ | ورشة الحاسب</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="workshop.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand-bar">
+      <div class="brands">
+        <img src="assets/taibah.png" width="149" height="38" alt="جامعة طيبة">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <img src="assets/ccse.png" width="104" height="34" alt="CCSE Activities Unit">
+      </div>
+      <div class="motto" dir="ltr"><i class="spark" aria-hidden="true"></i> LEVEL UP YOUR FUTURE</div>
+    </header>
+    <section class="arcade" aria-label="لعبة ورشة الحاسب">
+      <div class="toolbar">
+        <div class="game-name"><i class="pixel-star" aria-hidden="true"></i> ورشة الحاسب</div>
+        <div class="toolbar-actions">
+          <button type="button" class="small-button" id="audio" aria-pressed="true"><i class="sound-icon" aria-hidden="true"></i><span>الصوت</span></button>
+          <button type="button" class="small-button" id="restart" aria-label="إعادة المرحلة"><i aria-hidden="true" class="restart-icon">↻</i><span>إعادة</span></button>
+        </div>
+      </div>
+      <div class="stage" id="stage" tabindex="-1">
+        <canvas id="world" aria-label="مرحلة منصات مرسومة بالبكسل">تحتاج اللعبة إلى متصفح يدعم Canvas.</canvas>
+        <div class="topic-labels" id="topic-labels"></div>
+        <div class="hud" aria-label="نتيجة اللعب">
+          <div class="counter"><i class="coin-icon" aria-hidden="true"></i><span>العملات</span><b id="coins" dir="ltr">0 / 18</b></div>
+          <div class="counter discoveries"><i class="block-icon" aria-hidden="true">?</i><span>الاكتشافات</span><b id="discoveries" dir="ltr">0 / 3</b></div>
+        </div>
+        <div class="intro-screen" id="intro">
+          <section class="game-card scene-intro" aria-labelledby="intro-title">
+            <h1 id="intro-title"><img src="assets/headline.png" width="565" height="185" alt="جاهزات للمرحلة التالية؟"></h1>
+            <div id="customizer">
+              <h2>صمّمي أميرتك</h2>
+              <div class="custom-layout"><canvas id="character-preview" width="84" height="120" aria-label="معاينة الأميرة"></canvas><div class="custom-fields">
+              <label for="character-name">اسمك</label><input id="character-name" maxlength="30" placeholder="اكتبي اسمك" autocomplete="off" required>
+              <div id="hair-options" class="color-group" role="group" aria-label="لون الشعر"></div>
+              <div id="skin-options" class="color-group" role="group" aria-label="لون البشرة"></div>
+              <div id="dress-options" class="color-group" role="group" aria-label="لون الفستان"></div>
+              </div></div>
+              <button type="button" class="primary-button" id="confirm-character">متابعة</button>
+            </div>
+            <div id="intro-instructions" hidden><p class="intro-description"></p>
+            <ul class="card-list intro-list" aria-label="طريقة اللعب">
+              <li><span class="instruction-icon" aria-hidden="true">↔</span> تحرّكي بالأسهم أو أزرار الاتجاه.</li>
+              <li><span class="instruction-icon" aria-hidden="true">↑</span> اقفزي بزر القفز أو المسطرة.</li>
+              <li><i class="block-icon" aria-hidden="true">?</i> اجمعي العملات واضربي طوبات السؤال الثلاث من الأسفل.</li>
+              <li><i class="flag-icon" aria-hidden="true"></i> وصّلي الأميرة إلى الراية في نهاية المرحلة.</li>
+            </ul>
+            <button type="button" class="primary-button" id="start"><i class="play-icon" aria-hidden="true"></i> ابدئي مغامرتك!</button>
+            </div>
+          </section>
+        </div>
+        <div class="toast" id="toast" role="status" hidden>
+          <span class="toast-tile" id="toast-tile" aria-hidden="true">?</span>
+          <div><strong id="toast-title"></strong><p id="toast-description"></p></div>
+        </div>
+      </div>
+      <div class="below-stage">
+        <div class="keyboard-guide" aria-label="أزرار لوحة المفاتيح">
+          <span><span class="key-group" dir="ltr"><kbd>←</kbd><kbd>→</kbd><kbd>A</kbd><kbd>D</kbd></span> الحركة</span>
+          <span><kbd dir="ltr">Space</kbd> القفز</span>
+        </div>
+        <div class="touch-guide" dir="ltr" aria-label="أزرار اللعب باللمس">
+          <div class="touch-directions">
+            <button type="button" data-input="left" aria-label="تحرّكي يسارًا"><i aria-hidden="true" class="touch-arrow"></i></button>
+            <button type="button" data-input="right" aria-label="تحرّكي يمينًا"><i aria-hidden="true" class="touch-arrow"></i></button>
+          </div>
+          <button type="button" data-input="jump" class="touch-jump" aria-label="اقفزي"><i aria-hidden="true" class="touch-arrow"></i><span>قفز</span></button>
+        </div>
+      </div>
+    </section>
+    <p class="game-tip"><i class="block-icon" aria-hidden="true">?</i> اضربي طوبات المفاجآت من الأسفل لتكتشفي محاور الورشة.</p>
+  </main>
+
+  <dialog id="discovery" class="game-card discovery-card" aria-labelledby="discovery-title">
+    <div class="discovery-header">
+      <img id="discovery-icon" class="discovery-icon" width="56" height="56" alt="" aria-hidden="true">
+      <h2 id="discovery-title"></h2>
+    </div>
+    <ul id="discovery-points" class="card-list discovery-points" role="list"></ul>
+    <p id="role-prompt" hidden>أي دور تتخيّلين نفسك فيه؟</p><button type="button" class="secondary-button" id="choose-role" hidden>اضغطي هنا وعيشي تجربة الدور الذي تختارينه!</button>
+    <button type="button" class="primary-button" id="continue-discovery" autofocus>متابعة</button>
+  </dialog>
+
+  <dialog id="role-room" class="game-card role-room" aria-labelledby="role-title">
+    <h2 id="role-title">اختاري دورك!</h2>
+    <canvas id="role-scene" width="320" height="110" aria-label="الأميرة والأنبوب الأخضر"></canvas>
+    <p id="role-question"></p><div id="role-options"></div>
+    <p id="role-feedback" role="status"></p>
+    <p id="role-progress" aria-live="polite"></p>
+    <button type="button" class="secondary-button" id="role-again" hidden>🎮 تجربة دور آخر</button>
+    <button type="button" class="primary-button" id="role-return">العودة للمرحلة</button>
+  </dialog>
+  <dialog id="caught" class="game-card caught-card" aria-labelledby="caught-title" aria-describedby="caught-description">
+    <img class="caught-monster" src="assets/bug-chomp.png" width="104" height="96" alt="">
+    <h2 id="caught-title"></h2>
+    <section class="bug-story" aria-labelledby="bug-story-title">
+      <h3 id="bug-story-title">سالفة الـBug الحقيقي</h3>
+      <p>في سنة 1947، علقت عثّة في أحد أجزاء حاسوب <bdi>Harvard Mark II</bdi>. لصقها الفريق في سجل التشغيل وكتبوا بمزح ما معناه «أول مرة نلقى حشرة بالمعنى الحرفي!»</p>
+      <p>وقتها كان المهندسون يستخدمون كلمة <bdi>Bug</bdi> للأعطال. هالمرة طلع العطل وراه حشرة فعلًا!</p>
+      <figure>
+        <img src="assets/bug-logbook.jpg" width="520" height="160" alt="عثّة داكنة مثبتة بشريط لاصق على ورقة سجل التشغيل بجانب ملاحظة الفريق" loading="lazy">
+        <figcaption><a href="https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1947.jpg" target="_blank" rel="noopener noreferrer">صورة السجل الكاملة</a> · أرشيف البحرية الأمريكية</figcaption>
+      </figure>
+    </section>
+    <p id="caught-description">عملاتك واكتشافاتك معكِ. يلا نكمّل!</p>
+    <button type="button" class="primary-button" id="continue-caught" autofocus>كمّلي اللعب</button>
+  </dialog>
+
+  <dialog id="details" class="details" aria-labelledby="details-title">
+    <div class="dialog-inner">
+      <button type="button" class="close-button" id="close-details" aria-label="إغلاق">×</button>
+      <div class="dialog-banner">
+        <i class="pixel-star" aria-hidden="true"></i>
+        <p>وصلتِ إلى نهاية المرحلة!</p>
+        <h2 id="details-title"></h2>
+        <p class="workshop-name" id="workshop-name"></p>
+      </div>
+      <div class="details-body">
+        <div class="result" id="result"></div>
+        <p id="workshop-description"></p>
+        <div id="topics" class="topics"></div>
+        <dl id="event-facts" class="event-facts"></dl>
+        <div id="registration" class="registration" hidden>
+          <a class="primary-button" id="registration-link" hidden target="_blank" rel="noopener noreferrer">التسجيل في الورشة</a>
+          <img id="registration-qr" hidden width="112" height="112" alt="رمز QR للتسجيل في الورشة">
+        </div>
+        <button type="button" class="secondary-button" id="dialog-action">العبي مرة أخرى</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
